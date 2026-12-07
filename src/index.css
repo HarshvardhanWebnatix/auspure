@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Exact Aus Pure Foods Logo & Packaging Palette */
+  --color-brand-green: #006B38;
+  --color-brand-green-bright: #008B45;
+  --color-brand-pine: #0B291B;
+  --color-brand-gold: #C9A46B;
+  --color-brand-gold-light: #DFC08A;
+  --color-brand-crimson: #B81D24;
+  --color-cream: #FAF7F0;
+  --color-linen: #F3EDE0;
+  --color-ink: #1B241E;
+  --color-muted: #525E55;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+/* Subtle warm grain texture overlay for non-AI tactile warmth */
+.bg-grain {
+  background-image: radial-gradient(rgba(0, 107, 56, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3EDE0;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9A46B;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #006B38;
+}
