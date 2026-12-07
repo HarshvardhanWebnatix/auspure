@@ -43,9 +43,9 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      {/* Non-sticky Top Heritage Utility Strip (scrolls away naturally) */}
-      <div className="bg-[#0B291B] text-[#FAF7F0] text-xs py-2 px-4 border-b border-[#C9A46B]/25 relative z-40">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      {/* Non-sticky Top Heritage Utility Strip (Full Width) */}
+      <div className="bg-[#0B291B] text-[#FAF7F0] text-xs py-2 border-b border-[#C9A46B]/25 relative z-40">
+        <div className="w-full px-4 sm:px-6 lg:px-10 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5 text-[#DFC08A] font-medium">
               <MapPin className="w-3.5 h-3.5" />
@@ -91,7 +91,7 @@ export const Navbar: React.FC = () => {
             : 'bg-[#FAF7F0]/95 backdrop-blur-md border-b border-[#C9A46B]/20 py-3.5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
           {/* Official Brand Logo */}
           <Link
             to="/"
@@ -101,18 +101,18 @@ export const Navbar: React.FC = () => {
             <img
               src="/images/brand/logo.png"
               alt="Aus Pure Foods Logo"
-              className={`h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
+              className={`h-11 sm:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] ${
                 isTransparent ? 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]' : ''
               }`}
             />
           </Link>
 
-          {/* Desktop Links with Gliding Active Pill */}
+          {/* Desktop Links with Gliding Active Pill (Full-Width Centered, Single Line) */}
           <nav
-            className={`hidden lg:flex items-center gap-1 p-1 rounded-full border transition-colors ${
+            className={`hidden xl:flex items-center gap-0.5 2xl:gap-1 p-1 rounded-full border transition-colors shrink-0 ${
               isTransparent
                 ? 'bg-[#0B291B]/35 backdrop-blur-md border-white/20'
-                : 'bg-[#F3EDE0]/80 border-[#C9A46B]/25'
+                : 'bg-[#F3EDE0]/85 border-[#C9A46B]/25'
             }`}
           >
             {NAV_LINKS.map((link) => {
@@ -124,7 +124,7 @@ export const Navbar: React.FC = () => {
                 <NavLink
                   key={link.to}
                   to={link.to}
-                  className={`relative px-4 py-2 text-sm font-semibold rounded-full transition-colors ${
+                  className={`relative px-3 2xl:px-4 py-2 text-[13px] 2xl:text-sm font-semibold rounded-full transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-white'
                       : isTransparent
@@ -145,12 +145,12 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2">
+          {/* Right Actions (Single Line, Zero Wrap) */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className={`p-2.5 rounded-full border transition-colors cursor-pointer ${
+              className={`p-2.5 rounded-full border transition-colors cursor-pointer shrink-0 ${
                 isTransparent
                   ? 'bg-[#0B291B]/35 backdrop-blur-md border-white/25 text-white hover:bg-[#0B291B]/55'
                   : 'bg-white border-[#C9A46B]/50 text-[#0B291B] hover:border-[#006B38] hover:text-[#006B38]'
@@ -162,34 +162,34 @@ export const Navbar: React.FC = () => {
             {isAuthenticated ? (
               <Link
                 to="/account"
-                className={`hidden xl:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
+                className={`hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${
                   isTransparent
                     ? 'bg-white/15 backdrop-blur-md border-[#DFC08A]/50 text-white hover:bg-white/25'
                     : 'bg-[#F3EDE0] text-[#0B291B] border-[#C9A46B]/50 hover:border-[#006B38]'
                 }`}
               >
-                <User className="w-3.5 h-3.5 text-[#DFC08A]" />
+                <User className="w-3.5 h-3.5 text-[#DFC08A] shrink-0" />
                 <span>{profile.name.split(' ')[0]}</span>
                 <span className="px-1.5 py-0.5 rounded-full bg-[#B81D24] text-white text-[10px]">
                   {profile.loyaltyPoints} PTS
                 </span>
               </Link>
             ) : (
-              <div className="hidden lg:flex items-center gap-1.5">
+              <div className="hidden md:flex items-center gap-1.5 shrink-0">
                 <Link
                   to="/login"
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold border transition-colors whitespace-nowrap shrink-0 ${
                     isTransparent
                       ? 'bg-white/12 backdrop-blur-md border-[#DFC08A]/50 text-white hover:bg-white/25'
                       : 'bg-white text-[#0B291B] border-[#C9A46B]/55 hover:border-[#006B38]'
                   }`}
                 >
-                  <LogIn className="w-3.5 h-3.5 text-[#DFC08A]" />
+                  <LogIn className="w-3.5 h-3.5 text-[#DFC08A] shrink-0" />
                   <span>Sign In</span>
                 </Link>
                 <Link
                   to="/signup"
-                  className="inline-flex items-center px-3.5 py-2 rounded-full text-xs font-bold bg-[#DFC08A] hover:bg-white text-[#0B291B] transition-colors shadow-xs"
+                  className="inline-flex items-center px-3.5 py-2 rounded-full text-xs font-bold bg-[#DFC08A] hover:bg-white text-[#0B291B] transition-colors shadow-xs whitespace-nowrap shrink-0"
                 >
                   Sign Up
                 </Link>
@@ -198,7 +198,7 @@ export const Navbar: React.FC = () => {
 
             <Link
               to="/contact"
-              className={`hidden md:inline-flex items-center px-4 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors ${
+              className={`hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider border transition-colors whitespace-nowrap shrink-0 ${
                 isTransparent
                   ? 'bg-white/15 backdrop-blur-md border-[#DFC08A]/60 text-[#DFC08A] hover:bg-[#C9A46B] hover:text-[#0B291B]'
                   : 'bg-[#C9A46B]/20 text-[#0B291B] border-[#C9A46B] hover:bg-[#C9A46B]'
@@ -210,9 +210,9 @@ export const Navbar: React.FC = () => {
             <Link
               to="/cart"
               aria-label="Open cart page"
-              className="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#006B38] text-white text-sm font-semibold hover:bg-[#00572D] transition-all shadow-sm hover:shadow"
+              className="relative inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#006B38] text-white text-sm font-semibold hover:bg-[#00572D] transition-all shadow-sm hover:shadow whitespace-nowrap shrink-0"
             >
-              <ShoppingBag className="w-4 h-4" />
+              <ShoppingBag className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Cart</span>
               {wishlist.length > 0 && cartCount === 0 && (
                 <span className="inline-flex items-center justify-center min-w-[18px] h-4.5 px-1 rounded-full bg-white/20 text-white text-[10px] font-bold">
@@ -233,7 +233,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
-              className={`lg:hidden p-2 rounded-lg border cursor-pointer ${
+              className={`xl:hidden p-2 rounded-lg border cursor-pointer shrink-0 ${
                 isTransparent
                   ? 'bg-[#0B291B]/40 border-white/25 text-white'
                   : 'border-[#C9A46B]/40 text-[#0B291B] hover:bg-[#F3EDE0]'
@@ -244,7 +244,7 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile / Tablet Drawer */}
         <AnimatePresence>
           {mobileOpen && (
             <motion.div
@@ -252,7 +252,7 @@ export const Navbar: React.FC = () => {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="lg:hidden overflow-hidden bg-[#FAF7F0]/95 backdrop-blur-lg border-t border-[#C9A46B]/25 mt-2"
+              className="xl:hidden overflow-hidden bg-[#FAF7F0]/95 backdrop-blur-lg border-t border-[#C9A46B]/25 mt-2"
             >
               <div className="px-4 py-4 flex flex-col gap-1.5">
                 {NAV_LINKS.map((link) => (
