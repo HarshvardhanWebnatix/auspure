@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Home' },
   { to: '/products', label: 'Products' },
   { to: '/rate-list', label: 'Rate List' },
+  { to: '/suburbs', label: 'Suburbs' },
   { to: '/about', label: 'Our Story' },
   { to: '/recipes', label: 'Recipes' },
   { to: '/blog', label: 'Journal' },

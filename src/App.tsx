@@ -45,6 +45,9 @@ const AccountPage = lazy(() =>
 const AuthPage = lazy(() =>
   import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
 );
+const SuburbsPage = lazy(() =>
+  import('./pages/SuburbsPage').then((m) => ({ default: m.SuburbsPage }))
+);
 const QuickViewModal = lazy(() =>
   import('./components/QuickViewModal').then((m) => ({ default: m.QuickViewModal }))
 );
@@ -102,6 +105,8 @@ const RouteContent: React.FC<{ onMounted: () => void }> = ({ onMounted }) => {
         <Route path="/login" element={<AuthPage initialMode="login" />} />
         <Route path="/signup" element={<AuthPage initialMode="signup" />} />
         <Route path="/auth" element={<AuthPage initialMode="login" />} />
+        <Route path="/suburbs" element={<SuburbsPage />} />
+        <Route path="/delivery-suburbs" element={<SuburbsPage />} />
       </Routes>
     </AnimatePresence>
   );

@@ -297,18 +297,137 @@ export const FAQS = [
   },
 ];
 
-export const MELBOURNE_SUBURBS = [
-  'Bayswater (3153)', 'Boronia (3155)', 'Wantirna (3152)', 'Wantirna South (3152)',
-  'Glen Waverley (3150)', 'Mount Waverley (3149)', 'Clayton (3168)', 'Dandenong (3175)',
-  'Berwick (3806)', 'Cranbourne (3977)', 'Clyde North (3978)', 'Pakenham (3810)',
-  'Tarneit (3029)', 'Truganina (3029)', 'Werribee (3030)', 'Point Cook (3030)',
-  'Caroline Springs (3023)', 'Craigieburn (3064)', 'Epping / Wollert (3750)',
-  'Melton (3337)', 'Footscray (3011)', 'Sunshine (3020)', 'Doncaster (3108)',
-  'Ringwood (3134)', 'Vermont South (3133)', 'Burwood East (3151)', 'Rowville (3178)',
+export interface SuburbEntry {
+  name: string;
+  postcode: string;
+  state: 'VIC' | 'NSW';
+  zone:
+    | 'Melbourne East & Mill Hub'
+    | 'Melbourne South-East & Casey'
+    | 'Melbourne West & North'
+    | 'Western Sydney Metro';
+  cadence: string;
+}
+
+export const SUBURB_DIRECTORY: SuburbEntry[] = [
+  // Melbourne East & Mill Hub (VIC)
+  { name: 'Bayswater', postcode: '3153', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Blackburn', postcode: '3130', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Boronia', postcode: '3155', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Burwood', postcode: '3125', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Burwood East', postcode: '3151', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Doncaster', postcode: '3108', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Donvale', postcode: '3111', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Ferntree Gully', postcode: '3156', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Glen Waverley', postcode: '3150', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Heathmont', postcode: '3135', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Knoxfield', postcode: '3180', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Lysterfield', postcode: '3156', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Mitcham', postcode: '3132', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Mount Waverley', postcode: '3149', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Mulgrave', postcode: '3170', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Notting Hill', postcode: '3168', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Ringwood', postcode: '3134', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Rowville', postcode: '3178', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Scoresby', postcode: '3179', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Syndal', postcode: '3149', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Templestowe', postcode: '3106', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+  { name: 'Vermont', postcode: '3133', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Vermont South', postcode: '3133', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Wantirna', postcode: '3152', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Wantirna South', postcode: '3152', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Same / Next-Day Dispatch' },
+  { name: 'Wheelers Hill', postcode: '3150', state: 'VIC', zone: 'Melbourne East & Mill Hub', cadence: 'Twice Weekly & Express' },
+
+  // Melbourne South-East & Casey Corridor (VIC)
+  { name: 'Berwick', postcode: '3806', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Botanic Ridge', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Clayton', postcode: '3168', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: 'Twice Weekly & Express' },
+  { name: 'Clyde', postcode: '3978', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Clyde North', postcode: '3978', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Cranbourne', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Cranbourne East', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Cranbourne North', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Cranbourne South', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Cranbourne West', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Dandenong', postcode: '3175', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: 'Twice Weekly & Express' },
+  { name: 'Devon Meadows', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Doveton', postcode: '3177', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Eumemmerring', postcode: '3177', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Fountain Gate', postcode: '3805', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Hallam', postcode: '3803', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Hampton Park', postcode: '3976', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Junction Village', postcode: '3977', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Keysborough', postcode: '3173', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Lynbrook', postcode: '3975', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Lyndhurst (part)', postcode: '3975', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Narre Warren', postcode: '3805', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Narre Warren North', postcode: '3804', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Narre Warren South', postcode: '3805', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Noble Park', postcode: '3174', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Officer', postcode: '3809', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+  { name: 'Pakenham', postcode: '3810', state: 'VIC', zone: 'Melbourne South-East & Casey', cadence: '48h Fresh Route' },
+
+  // Melbourne West & North Growth Corridors (VIC)
+  { name: 'Aintree', postcode: '3336', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Bonnie Brook', postcode: '3335', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Brookfield', postcode: '3338', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Burnside', postcode: '3023', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Burnside Heights', postcode: '3023', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Caroline Springs', postcode: '3023', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Cobblebank', postcode: '3338', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Craigieburn', postcode: '3064', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Deanside', postcode: '3336', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Diggers Rest', postcode: '3427', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Donnybrook', postcode: '3064', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Fieldstone', postcode: '3024', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Footscray', postcode: '3011', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Fraser Rise', postcode: '3336', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Hillside', postcode: '3037', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Hoppers Crossing', postcode: '3029', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Kalkallo', postcode: '3064', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Kurunjang', postcode: '3337', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Laverton', postcode: '3028', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Laverton North', postcode: '3026', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Laverton RAAF Base', postcode: '3027', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Manor Lakes', postcode: '3024', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Melton', postcode: '3337', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Melton South', postcode: '3338', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Melton West', postcode: '3337', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Mickleham', postcode: '3064', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Plumpton', postcode: '3335', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Point Cook', postcode: '3030', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Ravenhall', postcode: '3023', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Rockbank', postcode: '3335', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Sunshine', postcode: '3020', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Tarneit', postcode: '3029', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Taylors Hill', postcode: '3037', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Thomastown', postcode: '3074', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Truganina', postcode: '3029', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Werribee', postcode: '3030', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Werribee South', postcode: '3030', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Williams Landing', postcode: '3027', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Wollert', postcode: '3750', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+  { name: 'Wyndham Vale', postcode: '3024', state: 'VIC', zone: 'Melbourne West & North', cadence: 'Scheduled Metro Route' },
+
+  // Western Sydney Metro (NSW)
+  { name: 'Blacktown', postcode: '2148', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Granville', postcode: '2142', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Harris Park', postcode: '2150', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Merrylands', postcode: '2160', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Parramatta', postcode: '2150', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Pendle Hill', postcode: '2145', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Prospect', postcode: '2148', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Seven Hills', postcode: '2147', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Toongabbie', postcode: '2146', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
+  { name: 'Wentworthville', postcode: '2145', state: 'NSW', zone: 'Western Sydney Metro', cadence: 'Weekly Fresh Dispatch' },
 ];
 
-export const SYDNEY_SUBURBS = [
-  'Blacktown (2148)', 'Harris Park (2150)', 'Parramatta (2150)', 'Granville (2142)',
-  'Merrylands (2160)', 'Pendle Hill (2145)', 'Wentworthville (2145)', 'Toongabbie (2146)',
-  'Seven Hills (2147)', 'Prospect (2148)',
-];
+export const MELBOURNE_SUBURBS = SUBURB_DIRECTORY
+  .filter((s) => s.state === 'VIC')
+  .map((s) => `${s.name} (${s.postcode})`)
+  .sort((a, b) => a.localeCompare(b));
+
+export const SYDNEY_SUBURBS = SUBURB_DIRECTORY
+  .filter((s) => s.state === 'NSW')
+  .map((s) => `${s.name} (${s.postcode})`)
+  .sort((a, b) => a.localeCompare(b));

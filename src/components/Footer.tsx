@@ -74,6 +74,7 @@ export const Footer: React.FC = () => {
               { to: '/', label: 'Home' },
               { to: '/products', label: 'All Products' },
               { to: '/rate-list', label: 'Rate List' },
+              { to: '/suburbs', label: 'Delivery Suburbs' },
               { to: '/about', label: 'About Our Mill' },
               { to: '/recipes', label: 'Traditional Recipes' },
               { to: '/blog', label: 'Nutrition Journal' },
@@ -139,10 +140,10 @@ export const Footer: React.FC = () => {
             Greater Melbourne (VIC) & Western Sydney (NSW), plus nationwide wholesale & international export.
           </p>
           <Link
-            to="/contact#suburbs"
+            to="/suburbs"
             className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#DFC08A] hover:underline"
           >
-            Check Your Suburb <ArrowUpRight className="w-3.5 h-3.5" />
+            View All Suburbs <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
           <div className="flex items-center gap-3 pt-2">
             <a
