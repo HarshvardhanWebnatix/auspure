@@ -56,7 +56,7 @@ export const ProductsPage: React.FC = () => {
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="py-8 bg-[#F3EDE0] border-b border-[#C9A46B]/30 sticky top-[104px] z-30">
+      <section className="py-4 sm:py-5 bg-[#F3EDE0]/95 backdrop-blur-md border-b border-[#C9A46B]/30 sticky top-[64px] sm:top-[72px] z-30 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
           {/* Category Pills */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
